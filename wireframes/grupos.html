@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Grupos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F2F6F1; --surface: #FFFFFF; --surface-muted: #E8EEE4; --border: #DCE3D7;
+    --ink: #0A0A0A; --ink-soft: #4B4F46; --ink-faint: #8B9086;
+    --red: #FF0000; --red-100: #FFE1DE;
+    --coral: #FF6464; --coral-100: #FFEDEA;
+    --green: #3F7A56; --green-100: #E3EFE7;
+    --radius: 12px;
+  }
+  body.dark{
+    --bg: #0A0A0A; --surface: #161616; --surface-muted: #1F1F1F; --border: #2A2A2A;
+    --ink: #F2F6F1; --ink-soft: #B9C0B5; --ink-faint: #7A8177;
+    --red: #FF3B3B; --red-100: #3A1414;
+    --coral: #FF6464; --coral-100: #3A2320;
+    --green: #5FAE81; --green-100: #173325;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Manrope',sans-serif; font-size:14px; line-height:1.5; transition:background .2s,color .2s;}
+  h1,h2,h3{font-family:'Manrope',sans-serif; font-weight:700; margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .app{display:flex; min-height:100vh;}
+
+  .sidebar{width:248px; background:var(--surface); border-right:0.5px solid var(--border); padding:20px 16px; display:flex; flex-direction:column; gap:20px; flex-shrink:0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; color:var(--bg); font-weight:700;}
+  .brand-name{font-weight:700; font-size:16px;}
+  .brand-tag{font-size:11px; color:var(--ink-faint);}
+  .new-task{background:var(--ink); color:var(--bg); border:none; border-radius:9px; padding:10px 12px; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'Manrope',sans-serif;}
+  .new-task span.kbd{background:rgba(242,246,241,0.16); padding:2px 6px; border-radius:5px; font-size:11px; font-family:'JetBrains Mono',monospace;}
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin:10px 6px 2px;}
+  .nav-item{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); font-size:13.5px; font-weight:600;}
+  .nav-item.active{background:var(--ink); color:var(--bg);}
+  .nav-item.active .nav-dot{background:var(--red); opacity:1;}
+  .nav-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.55; flex-shrink:0;}
+  .sidebar-foot{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:14px; border-top:0.5px solid var(--border);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--surface-muted); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px;}
+  .foot-name{font-size:13px; font-weight:600;}
+  .foot-mail{font-size:11px; color:var(--ink-faint);}
+
+  main{flex:1; padding:32px 40px; max-width:900px;}
+  .page-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px;}
+  .page-head h1{font-size:26px;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:13.5px;}
+  .head-actions{display:flex; gap:8px; align-items:center;}
+  .theme-toggle{width:36px; height:36px; border-radius:8px; border:0.5px solid var(--border); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .btn{border:0.5px solid var(--border); background:var(--surface); border-radius:8px; padding:8px 13px; font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px; font-family:'Manrope',sans-serif;}
+  .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+
+  .grid-groups{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .group-card{background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:18px;}
+  .group-card-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .group-card-id{display:flex; align-items:center; gap:10px;}
+  .group-card-icon{width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px;}
+  .group-card-name{font-weight:700; font-size:15px;}
+  .group-card-sub{font-size:12px; color:var(--ink-soft); margin-top:1px;}
+  .icon-btn{width:28px; height:28px; border-radius:7px; border:0.5px solid var(--border); background:var(--surface); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px;}
+
+  .group-progress-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:12.5px;}
+  .group-progress-row .pct{font-weight:700;}
+  .group-bar{height:7px; background:var(--surface-muted); border-radius:99px; overflow:hidden; margin-bottom:14px;}
+  .group-bar i{display:block; height:100%; border-radius:99px;}
+  .group-card-foot{display:flex; align-items:center; justify-content:space-between;}
+  .group-card-foot a{font-size:12.5px; color:var(--ink); text-decoration:none; font-weight:600;}
+  .group-protected{font-size:11px; color:var(--ink-faint); display:flex; align-items:center; gap:4px;}
+
+  .add-group-card{
+    border:1.5px dashed var(--border); border-radius:var(--radius); padding:18px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:var(--ink-faint); font-size:13px; font-weight:600; min-height:150px; cursor:pointer;
+  }
+  .add-group-card .plus-circle{width:34px; height:34px; border-radius:50%; background:var(--surface-muted); display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--ink-soft);}
+
+  .color-dots{display:flex; gap:6px; margin-top:2px;}
+  .color-dots span{width:14px; height:14px; border-radius:5px; display:inline-block;}
+
+  /* Modal — Nova área */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(10,10,10,0.45); display:none;
+    align-items:center; justify-content:center; z-index:50;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    background:var(--surface); border:0.5px solid var(--border); border-radius:16px;
+    padding:24px; width:400px; max-width:90vw;
+  }
+  .modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+  .modal-head h3{font-size:16px; font-weight:700;}
+  .modal-close{width:26px; height:26px; border-radius:7px; border:0.5px solid var(--border); background:var(--surface); color:var(--ink-soft); cursor:pointer; font-size:13px;}
+
+  .field-label{font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; display:block; text-transform:uppercase; letter-spacing:0.03em;}
+  .field-input{
+    width:100%; border:0.5px solid var(--border); background:var(--bg); border-radius:8px;
+    padding:10px 12px; font-size:13.5px; font-family:'Manrope',sans-serif; color:var(--ink); margin-bottom:18px;
+  }
+
+  .icon-grid{display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-bottom:18px;}
+  .icon-opt{
+    aspect-ratio:1; border-radius:8px; border:1.5px solid var(--border); background:var(--bg);
+    display:flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer;
+  }
+  .icon-opt.selected{border-color:var(--ink); background:var(--surface-muted);}
+
+  .color-grid{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+  .color-opt{
+    width:28px; height:28px; border-radius:8px; cursor:pointer; border:2px solid transparent;
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px;
+  }
+  .color-opt.selected{border-color:var(--ink); box-shadow:0 0 0 2px var(--bg);}
+
+  .modal-preview{
+    display:flex; align-items:center; gap:10px; padding:12px; border:0.5px solid var(--border);
+    border-radius:10px; margin-bottom:20px; background:var(--bg);
+  }
+  .modal-preview .prev-icon{width:38px; height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:18px;}
+  .modal-preview .prev-name{font-weight:700; font-size:14px;}
+  .modal-preview .prev-sub{font-size:11.5px; color:var(--ink-faint);}
+
+  .modal-actions{display:flex; gap:8px; justify-content:flex-end;}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><div class="brand-name">Foco</div><div class="brand-tag">capture, organize, revise</div></div>
+    </div>
+    <button class="new-task">Nova tarefa <span class="kbd">Alt+N</span></button>
+    <nav>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item"><span class="nav-dot"></span> Início</div>
+      <div class="nav-item"><span class="nav-dot"></span> Hoje</div>
+      <div class="nav-item"><span class="nav-dot"></span> Próximos dias</div>
+      <div class="nav-item"><span class="nav-dot"></span> Tarefas</div>
+      <div class="nav-item active"><span class="nav-dot"></span> Grupos</div>
+      <div class="nav-item"><span class="nav-dot"></span> Revisão semanal</div>
+      <div class="nav-label">Sistema</div>
+      <div class="nav-item"><span class="nav-dot"></span> Configurações</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">WB</div>
+      <div><div class="foot-name">William Berbet</div><div class="foot-mail">developwill1@gmail.com</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div><h1>Grupos</h1><p>Toda tarefa pertence a um grupo. Organize suas áreas aqui.</p></div>
+      <div class="head-actions">
+        <button class="theme-toggle" id="themeBtn" aria-label="Alternar tema">🌙</button>
+        <button class="btn primary" onclick="document.getElementById('modalNovaArea').classList.add('open')">+ Nova área</button>
+      </div>
+    </div>
+
+    <div class="grid-groups">
+
+      <div class="group-card">
+        <div class="group-card-head">
+          <div class="group-card-id">
+            <div class="group-card-icon" style="background:var(--surface-muted);">💼</div>
+            <div>
+              <div class="group-card-name">Trabalho</div>
+              <div class="group-card-sub">1 pendente</div>
+            </div>
+          </div>
+          <button class="icon-btn">⋮</button>
+        </div>
+        <div class="group-progress-row"><span>3/4 concluídas</span><span class="pct mono">75%</span></div>
+        <div class="group-bar"><i style="width:75%; background:var(--ink);"></i></div>
+        <div class="group-card-foot"><a href="#">Ver tarefas →</a></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-card-head">
+          <div class="group-card-id">
+            <div class="group-card-icon" style="background:var(--coral-100);">🏠</div>
+            <div>
+              <div class="group-card-name">Pessoal</div>
+              <div class="group-card-sub">1 pendente</div>
+            </div>
+          </div>
+          <button class="icon-btn">⋮</button>
+        </div>
+        <div class="group-progress-row"><span>2/3 concluídas</span><span class="pct mono">67%</span></div>
+        <div class="group-bar"><i style="width:67%; background:var(--coral);"></i></div>
+        <div class="group-card-foot"><a href="#">Ver tarefas →</a></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-card-head">
+          <div class="group-card-id">
+            <div class="group-card-icon" style="background:var(--green-100);">🌱</div>
+            <div>
+              <div class="group-card-name">Geral</div>
+              <div class="group-card-sub">grupo padrão</div>
+            </div>
+          </div>
+          <button class="icon-btn">⋮</button>
+        </div>
+        <div class="group-progress-row"><span>0/0 concluídas</span><span class="pct mono">—</span></div>
+        <div class="group-bar"><i style="width:0%; background:var(--green);"></i></div>
+        <div class="group-card-foot"><a href="#">Ver tarefas →</a></div>
+      </div>
+
+      <div class="add-group-card" onclick="document.getElementById('modalNovaArea').classList.add('open')">
+        <div class="plus-circle">+</div>
+        Nova área
+        <div class="color-dots">
+          <span style="background:var(--ink);"></span>
+          <span style="background:var(--red);"></span>
+          <span style="background:var(--coral);"></span>
+          <span style="background:var(--green);"></span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalNovaArea">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Nova área</h3>
+      <button class="modal-close" onclick="document.getElementById('modalNovaArea').classList.remove('open')">✕</button>
+    </div>
+
+    <label class="field-label">Nome</label>
+    <input class="field-input" placeholder="Ex: Estudos, Saúde, Finanças...">
+
+    <label class="field-label">Ícone</label>
+    <div class="icon-grid" id="iconGrid">
+      <div class="icon-opt selected">📚</div>
+      <div class="icon-opt">🎯</div>
+      <div class="icon-opt">💰</div>
+      <div class="icon-opt">🩺</div>
+      <div class="icon-opt">🎨</div>
+      <div class="icon-opt">🏋️</div>
+      <div class="icon-opt">✈️</div>
+      <div class="icon-opt">🍽️</div>
+    </div>
+
+    <label class="field-label">Cor</label>
+    <div class="color-grid" id="colorGrid">
+      <div class="color-opt selected" style="background:var(--ink);"></div>
+      <div class="color-opt" style="background:var(--red);"></div>
+      <div class="color-opt" style="background:var(--coral);"></div>
+      <div class="color-opt" style="background:var(--green);"></div>
+      <div class="color-opt" style="background:#3D6FA6;"></div>
+      <div class="color-opt" style="background:#8B5CF6;"></div>
+    </div>
+
+    <div class="modal-preview">
+      <div class="prev-icon" style="background:var(--surface-muted);">📚</div>
+      <div>
+        <div class="prev-name">Estudos</div>
+        <div class="prev-sub">assim vai aparecer nas tarefas</div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="document.getElementById('modalNovaArea').classList.remove('open')">Cancelar</button>
+      <button class="btn primary">Criar grupo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.icon-opt').forEach(el => el.addEventListener('click', () => {
+    document.querySelectorAll('.icon-opt').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+  }));
+  document.querySelectorAll('.color-opt').forEach(el => el.addEventListener('click', () => {
+    document.querySelectorAll('.color-opt').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+  }));
+</script>
+<script>
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  });
+</script>
+</body>
+</html>

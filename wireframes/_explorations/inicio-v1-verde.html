@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Início</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F6F1;
+    --surface: #FFFFFF;
+    --surface-muted: #EFF1EA;
+    --border: #E1E1D8;
+    --ink: #20241F;
+    --ink-soft: #5B5F55;
+    --ink-faint: #90948A;
+    --pine: #1F4A3D;
+    --pine-100: #E3EEE8;
+    --pine-600: #1F4A3D;
+    --amber: #C98A3E;
+    --amber-100: #FBEEDC;
+    --rust: #B54A3D;
+    --rust-100: #F8E5E1;
+    --blue: #3D6FA6;
+    --blue-100: #E4ECF4;
+    --radius: 12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',sans-serif; font-size:14px; line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; margin:0;}
+  .app{display:flex; min-height:100vh;}
+
+  /* Sidebar */
+  .sidebar{
+    width:248px; background:var(--surface); border-right:0.5px solid var(--border);
+    padding:20px 16px; display:flex; flex-direction:column; gap:20px; flex-shrink:0;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px; background:var(--pine);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-family:'Fraunces',serif;
+  }
+  .brand-name{font-family:'Fraunces',serif; font-weight:600; font-size:16px;}
+  .brand-tag{font-size:11px; color:var(--ink-faint);}
+  .new-task{
+    background:var(--pine); color:#fff; border:none; border-radius:9px;
+    padding:10px 12px; font-weight:500; font-size:13px; display:flex; align-items:center;
+    justify-content:space-between; cursor:pointer;
+  }
+  .new-task span.kbd{background:rgba(255,255,255,0.18); padding:2px 6px; border-radius:5px; font-size:11px;}
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin:10px 6px 2px;}
+  .nav-item{
+    display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px;
+    color:var(--ink-soft); font-size:13.5px; font-weight:500;
+  }
+  .nav-item.active{background:var(--pine-100); color:var(--pine-600);}
+  .nav-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.55; flex-shrink:0;}
+  .sidebar-foot{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:14px; border-top:0.5px solid var(--border);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--pine-100); color:var(--pine-600); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:12px;}
+  .foot-name{font-size:13px; font-weight:500;}
+  .foot-mail{font-size:11px; color:var(--ink-faint);}
+
+  /* Main */
+  main{flex:1; padding:32px 40px; max-width:1120px;}
+  .page-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px;}
+  .page-head h1{font-size:26px;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:13.5px;}
+  .btn{
+    border:0.5px solid var(--border); background:var(--surface); border-radius:8px;
+    padding:9px 14px; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* day rail — signature element */
+  .day-rail{
+    background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius);
+    padding:14px 18px; display:flex; align-items:center; gap:16px; margin-bottom:20px;
+  }
+  .day-rail-label{font-size:12.5px; color:var(--ink-soft); white-space:nowrap;}
+  .day-rail-track{flex:1; height:6px; background:var(--surface-muted); border-radius:99px; position:relative;}
+  .day-rail-fill{position:absolute; inset:0; width:43%; background:var(--pine); border-radius:99px;}
+  .day-rail-pct{font-size:13px; font-weight:600; color:var(--pine-600); white-space:nowrap;}
+
+  /* metric grid */
+  .grid-5{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px;}
+  .metric{
+    background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius);
+    padding:16px;
+  }
+  .metric-label{font-size:12px; color:var(--ink-soft); margin-bottom:8px;}
+  .metric-value{font-size:24px; font-weight:600; font-family:'Fraunces',serif;}
+  .metric-value.warn{color:var(--rust);}
+  .metric-value.good{color:var(--pine-600);}
+
+  .grid-2{display:grid; grid-template-columns:1.6fr 1fr; gap:16px; align-items:start;}
+  .col{display:flex; flex-direction:column; gap:16px;}
+  .card{
+    background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:18px;
+  }
+  .card-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .card-head h3{font-size:14.5px; font-weight:600; font-family:'Inter',sans-serif;}
+  .card-head a{font-size:12.5px; color:var(--pine-600); text-decoration:none; font-weight:500;}
+
+  .status-row{display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:13px;}
+  .status-dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .status-name{width:110px; color:var(--ink-soft);}
+  .status-bar{flex:1; height:6px; background:var(--surface-muted); border-radius:99px; overflow:hidden;}
+  .status-bar i{display:block; height:100%; border-radius:99px;}
+  .status-count{width:20px; text-align:right; font-weight:500;}
+
+  .kanban-card{
+    border:0.5px solid var(--border); border-radius:9px; padding:10px 12px; margin-bottom:8px; background:var(--surface);
+  }
+  .kanban-title{font-size:13px; font-weight:500; margin-bottom:6px;}
+  .badge{
+    display:inline-flex; align-items:center; font-size:10.5px; font-weight:600; padding:2px 8px;
+    border-radius:99px; letter-spacing:0.02em;
+  }
+  .badge.alta{background:var(--amber-100); color:var(--amber);}
+  .badge.urgente{background:var(--rust-100); color:var(--rust);}
+  .badge.grupo{background:var(--surface-muted); color:var(--ink-soft);}
+
+  .wait-row{
+    display:flex; align-items:center; gap:10px; padding:9px 0; border-top:0.5px solid var(--border); font-size:13px;
+  }
+  .wait-row:first-of-type{border-top:none;}
+  .wait-flag{width:6px; height:6px; border-radius:50%; background:var(--rust); flex-shrink:0;}
+  .wait-title{flex:1; font-weight:500;}
+  .wait-due{color:var(--rust); font-size:12px; font-weight:500;}
+
+  .group-row{margin-bottom:14px;}
+  .group-row:last-child{margin-bottom:0;}
+  .group-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:13px;}
+  .group-name{display:flex; align-items:center; gap:8px; font-weight:500;}
+  .group-icon{width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px;}
+  .group-pct{color:var(--ink-soft); font-size:12px;}
+  .group-bar{height:6px; background:var(--surface-muted); border-radius:99px; overflow:hidden;}
+  .group-bar i{display:block; height:100%; border-radius:99px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <div class="brand-name">Foco</div>
+        <div class="brand-tag">capture, organize, revise</div>
+      </div>
+    </div>
+    <button class="new-task">Nova tarefa <span class="kbd">Alt+N</span></button>
+    <nav>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item active"><span class="nav-dot"></span> Início</div>
+      <div class="nav-item"><span class="nav-dot"></span> Hoje</div>
+      <div class="nav-item"><span class="nav-dot"></span> Próximos dias</div>
+      <div class="nav-item"><span class="nav-dot"></span> Tarefas</div>
+      <div class="nav-item"><span class="nav-dot"></span> Grupos e etiquetas</div>
+      <div class="nav-item"><span class="nav-dot"></span> Revisão semanal</div>
+      <div class="nav-label">Sistema</div>
+      <div class="nav-item"><span class="nav-dot"></span> Configurações</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">WB</div>
+      <div>
+        <div class="foot-name">William Berbet</div>
+        <div class="foot-mail">developwill1@gmail.com</div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Início</h1>
+        <p>Mapa do que precisa de atenção, do que pode esperar e do que está andando.</p>
+      </div>
+      <button class="btn">Ver dia</button>
+    </div>
+
+    <div class="day-rail">
+      <span class="day-rail-label">Progresso de hoje</span>
+      <div class="day-rail-track"><div class="day-rail-fill"></div></div>
+      <span class="day-rail-pct">3 de 7 concluídas</span>
+    </div>
+
+    <div class="grid-5">
+      <div class="metric"><div class="metric-label">Total de tarefas</div><div class="metric-value">7</div></div>
+      <div class="metric"><div class="metric-label">Tarefas hoje</div><div class="metric-value">3</div></div>
+      <div class="metric"><div class="metric-label">Concluídas hoje</div><div class="metric-value good">5</div></div>
+      <div class="metric"><div class="metric-label">Esperando</div><div class="metric-value warn">2</div></div>
+      <div class="metric"><div class="metric-label">No prazo</div><div class="metric-value good">71%</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="col">
+        <div class="card">
+          <div class="card-head"><h3>Distribuição por status</h3><span style="font-size:12px;color:var(--ink-faint);">71% concluído</span></div>
+          <div class="status-row"><span class="status-dot" style="background:var(--ink-faint);"></span><span class="status-name">Pendente</span><div class="status-bar"><i style="width:29%; background:var(--ink-faint);"></i></div><span class="status-count">2</span></div>
+          <div class="status-row"><span class="status-dot" style="background:var(--blue);"></span><span class="status-name">Em andamento</span><div class="status-bar"><i style="width:0%; background:var(--blue);"></i></div><span class="status-count">0</span></div>
+          <div class="status-row"><span class="status-dot" style="background:var(--pine);"></span><span class="status-name">Concluída</span><div class="status-bar"><i style="width:71%; background:var(--pine);"></i></div><span class="status-count">5</span></div>
+          <div class="status-row"><span class="status-dot" style="background:var(--rust);"></span><span class="status-name">Cancelada</span><div class="status-bar"><i style="width:0%; background:var(--rust);"></i></div><span class="status-count">0</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Em andamento</h3><a href="#">Ver todas →</a></div>
+          <div class="kanban-card">
+            <div class="kanban-title">Revisar proposta do cliente</div>
+            <span class="badge urgente">Urgente</span> <span class="badge grupo">💼 Trabalho</span>
+          </div>
+          <div class="kanban-card">
+            <div class="kanban-title">Criar carrossel IP Videira</div>
+            <span class="badge alta">Alta</span> <span class="badge grupo">💼 Trabalho</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Ficaram esperando</h3><a href="#">Ver todas →</a></div>
+          <div class="wait-row"><span class="wait-flag"></span><span class="wait-title">Pagar boleto da internet</span><span class="wait-due">venceu 10 ago</span></div>
+          <div class="wait-row"><span class="wait-flag"></span><span class="wait-title">Responder e-mails pendentes</span><span class="wait-due">venceu 09 ago</span></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-head"><h3>Grupos</h3><a href="#">Ver todos →</a></div>
+          <div class="group-row">
+            <div class="group-top">
+              <span class="group-name"><span class="group-icon" style="background:var(--pine-100);">💼</span> Trabalho</span>
+              <span class="group-pct">75%</span>
+            </div>
+            <div class="group-bar"><i style="width:75%; background:var(--pine);"></i></div>
+          </div>
+          <div class="group-row">
+            <div class="group-top">
+              <span class="group-name"><span class="group-icon" style="background:var(--amber-100);">🏠</span> Pessoal</span>
+              <span class="group-pct">67%</span>
+            </div>
+            <div class="group-bar"><i style="width:67%; background:var(--amber);"></i></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Telegram pendente</h3></div>
+          <p style="margin:0; font-size:13px; color:var(--ink-soft);">Nada pendente por aqui.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "web/out",
+    "cleanUrls": true,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+  },
+  "functions": {
+    "source": "functions"
+  },
+  "firestore": {
+    "rules": "firestore/firestore.rules"
+  }
+}

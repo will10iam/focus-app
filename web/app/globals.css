@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------
+   Design tokens — mesma paleta e fontes definidas nos wireframes:
+   preto/vermelho/mint + Manrope (texto) + JetBrains Mono (números)
+   ----------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --color-bg: #f2f6f1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e8eee4;
+  --color-border: #dce3d7;
+
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #4b4f46;
+  --color-ink-faint: #8b9086;
+
+  --color-red: #ff0000;
+  --color-red-100: #ffe1de;
+
+  --color-coral: #ff6464;
+  --color-coral-100: #ffedea;
+
+  --color-green: #3f7a56;
+  --color-green-100: #e3efe7;
+}
+
+/* Modo escuro: mesmos nomes de token, valores trocados. Aplicado via
+   classe .dark na tag <html> (ver hooks/useTheme.js). Como o Tailwind v4
+   gera as cores a partir de @theme em build-time, sobrescrevemos as
+   custom properties direto — funciona porque os utilitários (bg-bg,
+   text-ink etc.) são só `var(--color-*)` por baixo dos panos. */
+.dark {
+  --color-bg: #0a0a0a;
+  --color-surface: #161616;
+  --color-surface-muted: #1f1f1f;
+  --color-border: #2a2a2a;
+
+  --color-ink: #f2f6f1;
+  --color-ink-soft: #b9c0b5;
+  --color-ink-faint: #7a8177;
+
+  --color-red: #ff3b3b;
+  --color-red-100: #3a1414;
+
+  --color-coral: #ff6464;
+  --color-coral-100: #3a2320;
+
+  --color-green: #5fae81;
+  --color-green-100: #173325;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  transition: background-color 0.2s, color 0.2s;
+}

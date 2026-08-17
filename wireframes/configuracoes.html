@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Configurações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F2F6F1; --surface: #FFFFFF; --surface-muted: #E8EEE4; --border: #DCE3D7;
+    --ink: #0A0A0A; --ink-soft: #4B4F46; --ink-faint: #8B9086;
+    --red: #FF0000; --red-100: #FFE1DE;
+    --coral: #FF6464; --coral-100: #FFEDEA;
+    --green: #3F7A56; --green-100: #E3EFE7;
+    --radius: 12px;
+  }
+  body.dark{
+    --bg: #0A0A0A; --surface: #161616; --surface-muted: #1F1F1F; --border: #2A2A2A;
+    --ink: #F2F6F1; --ink-soft: #B9C0B5; --ink-faint: #7A8177;
+    --red: #FF3B3B; --red-100: #3A1414;
+    --coral: #FF6464; --coral-100: #3A2320;
+    --green: #5FAE81; --green-100: #173325;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Manrope',sans-serif; font-size:14px; line-height:1.5; transition:background .2s,color .2s;}
+  h1,h2,h3{font-family:'Manrope',sans-serif; font-weight:700; margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .app{display:flex; min-height:100vh;}
+
+  .sidebar{width:248px; background:var(--surface); border-right:0.5px solid var(--border); padding:20px 16px; display:flex; flex-direction:column; gap:20px; flex-shrink:0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; color:var(--bg); font-weight:700;}
+  .brand-name{font-weight:700; font-size:16px;}
+  .brand-tag{font-size:11px; color:var(--ink-faint);}
+  .new-task{background:var(--ink); color:var(--bg); border:none; border-radius:9px; padding:10px 12px; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'Manrope',sans-serif;}
+  .new-task span.kbd{background:rgba(242,246,241,0.16); padding:2px 6px; border-radius:5px; font-size:11px; font-family:'JetBrains Mono',monospace;}
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin:10px 6px 2px;}
+  .nav-item{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); font-size:13.5px; font-weight:600;}
+  .nav-item.active{background:var(--ink); color:var(--bg);}
+  .nav-item.active .nav-dot{background:var(--red); opacity:1;}
+  .nav-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.55; flex-shrink:0;}
+  .sidebar-foot{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:14px; border-top:0.5px solid var(--border);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--surface-muted); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px;}
+  .foot-name{font-size:13px; font-weight:600;}
+  .foot-mail{font-size:11px; color:var(--ink-faint);}
+
+  main{flex:1; padding:32px 40px; max-width:980px;}
+  .page-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px;}
+  .page-head h1{font-size:26px;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:13.5px;}
+  .theme-toggle{width:36px; height:36px; border-radius:8px; border:0.5px solid var(--border); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px;}
+
+  .settings-layout{display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:start;}
+  .settings-nav{display:flex; flex-direction:column; gap:2px;}
+  .settings-nav-item{padding:9px 12px; border-radius:8px; font-size:13.5px; font-weight:600; color:var(--ink-soft); cursor:pointer;}
+  .settings-nav-item.active{background:var(--surface-muted); color:var(--ink);}
+
+  .settings-panel{display:none; flex-direction:column; gap:16px;}
+  .settings-panel.active{display:flex;}
+
+  .card{background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:22px;}
+  .card h3{font-size:15px; margin-bottom:3px;}
+  .card .card-sub{font-size:12.5px; color:var(--ink-soft); margin-bottom:18px;}
+
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .field label{font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; display:block; text-transform:uppercase; letter-spacing:0.03em;}
+  .field input, .field select{
+    width:100%; border:0.5px solid var(--border); background:var(--bg); border-radius:8px;
+    padding:10px 12px; font-size:13.5px; font-family:'Manrope',sans-serif; color:var(--ink);
+  }
+  .field .hint{font-size:11.5px; color:var(--ink-faint); margin-top:5px;}
+
+  .profile-row{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+  .profile-row .big-avatar{width:56px; height:56px; border-radius:50%; background:var(--surface-muted); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px;}
+  .profile-row a{font-size:12.5px; color:var(--ink); font-weight:600; text-decoration:none;}
+
+  .btn{border:0.5px solid var(--border); background:var(--surface); border-radius:8px; padding:9px 15px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px; font-family:'Manrope',sans-serif;}
+  .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .btn.danger{color:var(--red); border-color:var(--red-100);}
+
+  .toggle-row{display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-top:0.5px solid var(--border);}
+  .toggle-row:first-of-type{border-top:none; padding-top:0;}
+  .toggle-row .t-name{font-size:13.5px; font-weight:600;}
+  .toggle-row .t-desc{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+  .switch{width:38px; height:22px; border-radius:99px; background:var(--surface-muted); position:relative; flex-shrink:0; cursor:pointer; border:0.5px solid var(--border);}
+  .switch.on{background:var(--ink);}
+  .switch i{position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--surface); transition:left .15s;}
+  .switch.on i{left:18px; background:var(--bg);}
+
+  .status-pill{font-size:11px; font-weight:700; padding:3px 10px; border-radius:99px; background:var(--green-100); color:var(--green);}
+
+  .telegram-box{display:flex; align-items:center; justify-content:space-between; padding:14px; border:0.5px solid var(--border); border-radius:10px; background:var(--bg); margin-bottom:16px;}
+  .telegram-box .t-num{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;}
+  .telegram-box .t-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:3px;}
+
+  .steps-list{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  .steps-list li{font-size:12.5px; color:var(--ink-soft); display:flex; gap:8px;}
+  .steps-list .num{width:18px; height:18px; border-radius:50%; background:var(--surface-muted); color:var(--ink); font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><div class="brand-name">Foco</div><div class="brand-tag">capture, organize, revise</div></div>
+    </div>
+    <button class="new-task">Nova tarefa <span class="kbd">Alt+N</span></button>
+    <nav>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item"><span class="nav-dot"></span> Início</div>
+      <div class="nav-item"><span class="nav-dot"></span> Hoje</div>
+      <div class="nav-item"><span class="nav-dot"></span> Próximos dias</div>
+      <div class="nav-item"><span class="nav-dot"></span> Tarefas</div>
+      <div class="nav-item"><span class="nav-dot"></span> Grupos</div>
+      <div class="nav-item"><span class="nav-dot"></span> Revisão semanal</div>
+      <div class="nav-label">Sistema</div>
+      <div class="nav-item active"><span class="nav-dot"></span> Configurações</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">WB</div>
+      <div><div class="foot-name">William Berbet</div><div class="foot-mail">developwill1@gmail.com</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div><h1>Configurações</h1><p>Ajuste sua conta, preferências e integrações.</p></div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <div class="settings-layout">
+      <div class="settings-nav">
+        <div class="settings-nav-item active" data-tab="conta">Conta</div>
+        <div class="settings-nav-item" data-tab="preferencias">Preferências</div>
+        <div class="settings-nav-item" data-tab="notificacoes">Notificações</div>
+        <div class="settings-nav-item" data-tab="telegram">Telegram</div>
+      </div>
+
+      <div>
+        <!-- CONTA -->
+        <div class="settings-panel active" data-panel="conta">
+          <div class="card">
+            <h3>Perfil</h3>
+            <div class="card-sub">Suas informações pessoais.</div>
+            <div class="profile-row">
+              <div class="big-avatar">WB</div>
+              <div><a href="#">Alterar foto de perfil</a></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Nome</label><input value="William Berbet"></div>
+              <div class="field"><label>E-mail</label><input value="developwill1@gmail.com"></div>
+            </div>
+            <button class="btn primary">Salvar alterações</button>
+          </div>
+
+          <div class="card">
+            <h3>Senha</h3>
+            <div class="card-sub">Altere sua senha ou recupere o acesso por e-mail.</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn">Alterar senha</button>
+              <button class="btn">Esqueci minha senha</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Sessão</h3>
+            <div class="card-sub">Conta criada em 09/08/2026.</div>
+            <button class="btn danger">↪ Sair da conta</button>
+          </div>
+        </div>
+
+        <!-- PREFERÊNCIAS -->
+        <div class="settings-panel" data-panel="preferencias">
+          <div class="card">
+            <h3>Padrões de tarefa</h3>
+            <div class="card-sub">Valores pré-preenchidos ao criar uma nova tarefa.</div>
+            <div class="field-row">
+              <div class="field"><label>Prioridade padrão</label><select><option>Média</option><option>Baixa</option><option>Alta</option><option>Urgente</option></select></div>
+              <div class="field"><label>Data padrão</label><select><option>Sem data padrão</option><option>Hoje</option><option>Amanhã</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Duração padrão</label><select><option>1 hora</option><option>30 minutos</option><option>2 horas</option></select></div>
+              <div class="field"><label>Lembrete padrão</label><select><option>No horário</option><option>15 min antes</option><option>1 hora antes</option></select></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Interface</h3>
+            <div class="card-sub">Comportamento padrão das telas do app.</div>
+            <div class="field-row">
+              <div class="field"><label>Visualização padrão</label><select><option>Lista</option><option>Kanban</option></select></div>
+              <div class="field"><label>Classificação padrão</label><select><option>Prioridade</option><option>Data</option><option>Criação</option></select></div>
+            </div>
+            <div class="toggle-row"><div><div class="t-name">Exibir tarefas concluídas</div><div class="t-desc">Mostra tarefas concluídas na listagem padrão.</div></div><div class="switch on"><i></i></div></div>
+            <div class="toggle-row"><div><div class="t-name">Mostrar caixa de entrada</div><div class="t-desc">Exibe o menu lateral mesmo sem tarefas sem grupo.</div></div><div class="switch"><i></i></div></div>
+          </div>
+
+          <div class="card">
+            <h3>Atalhos de teclado</h3>
+            <div class="card-sub">Personalize os atalhos do app.</div>
+            <div class="field-row">
+              <div class="field"><label>Atalho para nova tarefa</label><input value="Alt + N"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICAÇÕES -->
+        <div class="settings-panel" data-panel="notificacoes">
+          <div class="card">
+            <h3>Notificações push</h3>
+            <div class="card-sub">Lembretes direto no navegador, mesmo com o app em segundo plano (PWA).</div>
+            <div class="toggle-row"><div><div class="t-name">Ativar notificações neste dispositivo</div><div class="t-desc">Você receberá lembretes de tarefas vencendo.</div></div><div class="switch on"><i></i></div></div>
+            <button class="btn" style="margin-top:14px;">Enviar notificação de teste</button>
+          </div>
+
+          <div class="card">
+            <h3>E-mail</h3>
+            <div class="card-sub">Lembretes enviados ao seu endereço de e-mail.</div>
+            <div class="toggle-row"><div><div class="t-name">Notificações por e-mail</div><div class="t-desc">Receba alertas de tarefas vencendo no e-mail cadastrado.</div></div><div class="switch"><i></i></div></div>
+          </div>
+        </div>
+
+        <!-- TELEGRAM -->
+        <div class="settings-panel" data-panel="telegram">
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3px;">
+              <h3>Conexão Telegram</h3>
+              <span class="status-pill">Conectado</span>
+            </div>
+            <div class="card-sub">Vincule sua conta para criar tarefas pelo chat.</div>
+            <div class="telegram-box">
+              <div><div class="t-label">Bot vinculado</div><div class="t-num">@focoapp_bot</div></div>
+              <div><div class="t-label">Vinculado em</div><div class="t-num">09/08/2026</div></div>
+              <div style="display:flex; gap:8px;"><button class="btn">Reconectar</button><button class="btn danger">Desvincular</button></div>
+            </div>
+
+            <div class="toggle-row"><div><div class="t-name">Lembretes de tarefas</div><div class="t-desc">Aviso no Telegram quando uma tarefa vencer.</div></div><div class="switch on"><i></i></div></div>
+            <div class="toggle-row"><div><div class="t-name">Resumo diário</div><div class="t-desc">Receba suas tarefas do dia toda manhã pelo Telegram.</div></div><div class="switch on"><i></i></div></div>
+          </div>
+
+          <div class="card">
+            <h3>Como funciona</h3>
+            <ul class="steps-list" style="list-style:none; padding:0; margin:0;">
+              <li><span class="num">1</span> Clique em "Conectar" para gerar seu código único.</li>
+              <li><span class="num">2</span> Abra o Telegram e envie <span class="mono">/start CÓDIGO</span> para @focoapp_bot.</li>
+              <li><span class="num">3</span> Pronto! Suas mensagens viram tarefas dentro da sua conta.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  document.querySelectorAll('.settings-nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+      document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelector('.settings-panel[data-panel="'+item.dataset.tab+'"]').classList.add('active');
+    });
+  });
+  document.querySelectorAll('.switch').forEach(sw => sw.addEventListener('click', () => sw.classList.toggle('on')));
+
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  });
+</script>
+</body>
+</html>

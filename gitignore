@@ -1,0 +1,27 @@
+# Dependências (cada pasta tem a sua: web/, functions/)
+**/node_modules/
+
+# Build do Next.js
+web/.next/
+web/out/
+
+# Service Worker gerado automaticamente a cada dev/build
+# (ver web/scripts/generate-sw.js — não deve ir pro repo porque contém
+# a config do Firebase copiada do .env.local no momento da geração)
+web/public/firebase-messaging-sw.js
+
+# Variáveis de ambiente — NUNCA commitar credenciais reais
+**/.env.local
+**/.env*.local
+
+# Cache/logs do Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+pubsub-debug.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

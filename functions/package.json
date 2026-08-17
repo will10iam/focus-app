@@ -1,0 +1,17 @@
+{
+  "name": "foco-app-functions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloud Functions do app Foco: parser de texto, webhook do Telegram, cron de lembretes.",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^14.2.0",
+    "firebase-functions": "^7.3.2"
+  },
+  "scripts": {
+    "test:parser": "node -e \"const {parseQuickText}=require('./parser'); console.log(parseQuickText('pagar boleto amanhã 18h alta',{now:new Date()}))\""
+  }
+}

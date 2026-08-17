@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Nova tarefa (formulário completo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F2F6F1; --surface: #FFFFFF; --surface-muted: #E8EEE4; --border: #DCE3D7;
+    --ink: #0A0A0A; --ink-soft: #4B4F46; --ink-faint: #8B9086;
+    --red: #FF0000; --red-100: #FFE1DE;
+    --coral: #FF6464; --coral-100: #FFEDEA;
+    --green: #3F7A56; --green-100: #E3EFE7;
+    --radius: 12px;
+  }
+  body.dark{
+    --bg: #0A0A0A; --surface: #161616; --surface-muted: #1F1F1F; --border: #2A2A2A;
+    --ink: #F2F6F1; --ink-soft: #B9C0B5; --ink-faint: #7A8177;
+    --red: #FF3B3B; --red-100: #3A1414;
+    --coral: #FF6464; --coral-100: #3A2320;
+    --green: #5FAE81; --green-100: #173325;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Manrope',sans-serif; font-size:14px; line-height:1.5; transition:background .2s,color .2s;}
+  h1,h2,h3{font-family:'Manrope',sans-serif; font-weight:700; margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .app{display:flex; min-height:100vh;}
+
+  .sidebar{width:248px; background:var(--surface); border-right:0.5px solid var(--border); padding:20px 16px; display:flex; flex-direction:column; gap:20px; flex-shrink:0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; color:var(--bg); font-weight:700;}
+  .brand-name{font-weight:700; font-size:16px;}
+  .brand-tag{font-size:11px; color:var(--ink-faint);}
+  .new-task{background:var(--ink); color:var(--bg); border:none; border-radius:9px; padding:10px 12px; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'Manrope',sans-serif;}
+  .new-task span.kbd{background:rgba(242,246,241,0.16); padding:2px 6px; border-radius:5px; font-size:11px; font-family:'JetBrains Mono',monospace;}
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin:10px 6px 2px;}
+  .nav-item{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); font-size:13.5px; font-weight:600;}
+  .nav-item.active{background:var(--ink); color:var(--bg);}
+  .nav-item.active .nav-dot{background:var(--red); opacity:1;}
+  .nav-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.55; flex-shrink:0;}
+  .sidebar-foot{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:14px; border-top:0.5px solid var(--border);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--surface-muted); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px;}
+  .foot-name{font-size:13px; font-weight:600;}
+  .foot-mail{font-size:11px; color:var(--ink-faint);}
+
+  main{flex:1; padding:32px 40px;}
+  .page-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:20px;}
+  .page-head h1{font-size:26px;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:13.5px;}
+  .theme-toggle{width:36px; height:36px; border-radius:8px; border:0.5px solid var(--border); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .hint-card{background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); padding:18px; max-width:520px; color:var(--ink-soft); font-size:13px;}
+  .hint-card b{color:var(--ink);}
+
+  /* Modal */
+  .modal-backdrop{position:fixed; inset:0; background:rgba(10,10,10,0.45); display:none; align-items:flex-start; justify-content:center; z-index:50; overflow-y:auto; padding:40px 20px;}
+  .modal-backdrop.open{display:flex;}
+  .modal{background:var(--surface); border:0.5px solid var(--border); border-radius:16px; padding:26px; width:520px; max-width:100%;}
+  .modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+  .modal-head h3{font-size:17px; font-weight:700;}
+  .modal-close{width:28px; height:28px; border-radius:7px; border:0.5px solid var(--border); background:var(--surface); color:var(--ink-soft); cursor:pointer; font-size:13px;}
+
+  .field-label{font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; display:block; text-transform:uppercase; letter-spacing:0.03em;}
+  .field{margin-bottom:16px;}
+  .field input, .field select, .field textarea{
+    width:100%; border:0.5px solid var(--border); background:var(--bg); border-radius:8px;
+    padding:10px 12px; font-size:13.5px; font-family:'Manrope',sans-serif; color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:56px;}
+  .field-title input{font-size:16px; font-weight:600; padding:12px 14px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .field-row-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+
+  .priority-picker{display:flex; gap:6px;}
+  .priority-opt{
+    flex:1; text-align:center; padding:8px 4px; border-radius:8px; border:1.5px solid var(--border);
+    font-size:12px; font-weight:700; cursor:pointer; color:var(--ink-soft); background:var(--bg);
+  }
+  .priority-opt.selected.baixa{border-color:var(--ink-faint); background:var(--surface-muted); color:var(--ink);}
+  .priority-opt.selected.media{border-color:var(--ink-faint); background:var(--surface-muted); color:var(--ink);}
+  .priority-opt.selected.alta{border-color:var(--coral); background:var(--coral-100); color:var(--coral);}
+  .priority-opt.selected.urgente{border-color:var(--red); background:var(--red-100); color:var(--red);}
+
+  .subtasks-list{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
+  .subtask-row{display:flex; align-items:center; gap:8px;}
+  .subtask-row .chk{width:16px; height:16px; border-radius:5px; border:1.5px solid var(--border); flex-shrink:0;}
+  .subtask-row input{flex:1; border:none; border-bottom:1px solid var(--border); background:transparent; padding:5px 2px; font-size:13px; border-radius:0;}
+  .subtask-row .rm{width:22px; height:22px; border-radius:6px; border:none; background:transparent; color:var(--ink-faint); cursor:pointer; font-size:14px; flex-shrink:0;}
+  .add-subtask{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-soft); font-weight:600; cursor:pointer; padding:6px 2px;}
+
+  .reminder-hint{font-size:11.5px; color:var(--ink-faint); margin-top:5px;}
+
+  .modal-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:22px; padding-top:18px; border-top:0.5px solid var(--border);}
+  .btn{border:0.5px solid var(--border); background:var(--surface); border-radius:8px; padding:9px 16px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px; font-family:'Manrope',sans-serif;}
+  .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><div class="brand-name">Foco</div><div class="brand-tag">capture, organize, revise</div></div>
+    </div>
+    <button class="new-task" onclick="document.getElementById('modalNovaTarefa').classList.add('open')">Nova tarefa <span class="kbd">Alt+N</span></button>
+    <nav>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item active"><span class="nav-dot"></span> Início</div>
+      <div class="nav-item"><span class="nav-dot"></span> Hoje</div>
+      <div class="nav-item"><span class="nav-dot"></span> Próximos dias</div>
+      <div class="nav-item"><span class="nav-dot"></span> Tarefas</div>
+      <div class="nav-item"><span class="nav-dot"></span> Grupos</div>
+      <div class="nav-item"><span class="nav-dot"></span> Revisão semanal</div>
+      <div class="nav-label">Sistema</div>
+      <div class="nav-item"><span class="nav-dot"></span> Configurações</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">WB</div>
+      <div><div class="foot-name">William Berbet</div><div class="foot-mail">developwill1@gmail.com</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div><h1>Formulário completo</h1><p>Acionado pelo botão "Nova tarefa" (sidebar, Alt+N, ou "editar" numa tarefa existente).</p></div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Alternar tema">🌙</button>
+    </div>
+    <div class="hint-card">O modal já abre automaticamente nesse wireframe. Clique em <b>✕</b> pra fechar e reabra pelo botão <b>"Nova tarefa"</b> na barra lateral.</div>
+  </main>
+</div>
+
+<div class="modal-backdrop open" id="modalNovaTarefa">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Nova tarefa</h3>
+      <button class="modal-close" onclick="document.getElementById('modalNovaTarefa').classList.remove('open')">✕</button>
+    </div>
+
+    <div class="field field-title">
+      <input placeholder="O que precisa ser feito?" value="Preparar apresentação trimestral">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Descrição (opcional)</label>
+      <textarea placeholder="Detalhes, links, contexto..."></textarea>
+    </div>
+
+    <div class="field-row" style="margin-bottom:16px;">
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Grupo</label>
+        <select><option>💼 Trabalho</option><option>🏠 Pessoal</option><option>🌱 Geral</option></select>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Prioridade</label>
+        <div class="priority-picker" id="priorityPicker">
+          <div class="priority-opt baixa" data-v="baixa">Baixa</div>
+          <div class="priority-opt selected media" data-v="media">Média</div>
+          <div class="priority-opt alta" data-v="alta">Alta</div>
+          <div class="priority-opt urgente" data-v="urgente">Urg.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-row" style="margin-bottom:16px;">
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Data de vencimento</label>
+        <input type="date" value="2026-08-20">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Hora</label>
+        <input type="time" value="14:00">
+      </div>
+    </div>
+
+    <div class="field-row" style="margin-bottom:16px;">
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Lembrete</label>
+        <select id="reminderSelect">
+          <option value="none">Não lembrar</option>
+          <option value="on_time" selected>No horário</option>
+          <option value="5min">5 minutos antes</option>
+          <option value="10min">10 minutos antes</option>
+          <option value="15min">15 minutos antes</option>
+          <option value="30min">30 minutos antes</option>
+          <option value="1hour">1 hora antes</option>
+          <option value="1day">1 dia antes</option>
+        </select>
+        <div class="reminder-hint">Padrão vem de Configurações → Preferências.</div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label">Repete</label>
+        <select>
+          <option>Não repete</option>
+          <option>Diária</option>
+          <option>Semanal</option>
+          <option>Mensal</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Subtarefas</label>
+      <div class="subtasks-list" id="subtasksList">
+        <div class="subtask-row"><span class="chk"></span><input value="Reunir dados do trimestre"><button class="rm" onclick="this.parentElement.remove()">✕</button></div>
+        <div class="subtask-row"><span class="chk"></span><input value="Montar slides"><button class="rm" onclick="this.parentElement.remove()">✕</button></div>
+      </div>
+      <div class="add-subtask" id="addSubtask">+ Adicionar subtarefa</div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="document.getElementById('modalNovaTarefa').classList.remove('open')">Cancelar</button>
+      <button class="btn primary">Criar tarefa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.priority-opt').forEach(el => el.addEventListener('click', () => {
+    document.querySelectorAll('.priority-opt').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+  }));
+
+  document.getElementById('addSubtask').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'subtask-row';
+    row.innerHTML = '<span class="chk"></span><input placeholder="Nova subtarefa..."><button class="rm" onclick="this.parentElement.remove()">✕</button>';
+    document.getElementById('subtasksList').appendChild(row);
+    row.querySelector('input').focus();
+  });
+
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Revisão Semanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F2F6F1; --surface: #FFFFFF; --surface-muted: #E8EEE4; --border: #DCE3D7;
+    --ink: #0A0A0A; --ink-soft: #4B4F46; --ink-faint: #8B9086;
+    --red: #FF0000; --red-100: #FFE1DE;
+    --coral: #FF6464; --coral-100: #FFEDEA;
+    --green: #3F7A56; --green-100: #E3EFE7;
+    --radius: 12px;
+  }
+  body.dark{
+    --bg: #0A0A0A; --surface: #161616; --surface-muted: #1F1F1F; --border: #2A2A2A;
+    --ink: #F2F6F1; --ink-soft: #B9C0B5; --ink-faint: #7A8177;
+    --red: #FF3B3B; --red-100: #3A1414;
+    --coral: #FF6464; --coral-100: #3A2320;
+    --green: #5FAE81; --green-100: #173325;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Manrope',sans-serif; font-size:14px; line-height:1.5; transition:background .2s,color .2s;}
+  h1,h2,h3{font-family:'Manrope',sans-serif; font-weight:700; margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .app{display:flex; min-height:100vh;}
+
+  .sidebar{width:248px; background:var(--surface); border-right:0.5px solid var(--border); padding:20px 16px; display:flex; flex-direction:column; gap:20px; flex-shrink:0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; color:var(--bg); font-weight:700;}
+  .brand-name{font-weight:700; font-size:16px;}
+  .brand-tag{font-size:11px; color:var(--ink-faint);}
+  .new-task{background:var(--ink); color:var(--bg); border:none; border-radius:9px; padding:10px 12px; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'Manrope',sans-serif;}
+  .new-task span.kbd{background:rgba(242,246,241,0.16); padding:2px 6px; border-radius:5px; font-size:11px; font-family:'JetBrains Mono',monospace;}
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-label{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin:10px 6px 2px;}
+  .nav-item{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:var(--ink-soft); font-size:13.5px; font-weight:600;}
+  .nav-item.active{background:var(--ink); color:var(--bg);}
+  .nav-item.active .nav-dot{background:var(--red); opacity:1;}
+  .nav-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.55; flex-shrink:0;}
+  .sidebar-foot{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:14px; border-top:0.5px solid var(--border);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--surface-muted); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px;}
+  .foot-name{font-size:13px; font-weight:600;}
+  .foot-mail{font-size:11px; color:var(--ink-faint);}
+
+  main{flex:1; padding:32px 40px; max-width:760px;}
+  .page-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:20px;}
+  .page-head h1{font-size:26px;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:13.5px;}
+  .theme-toggle{width:36px; height:36px; border-radius:8px; border:0.5px solid var(--border); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px;}
+
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:22px;}
+  .metric{background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:14px;}
+  .metric-label{font-size:11px; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.03em;}
+  .metric-value{font-size:21px; font-weight:600;}
+  .metric-value.warn{color:var(--red);}
+  .metric-value.good{color:var(--green);}
+
+  .progress-track{display:flex; gap:5px; margin-bottom:22px;}
+  .progress-seg{flex:1; height:5px; border-radius:99px; background:var(--surface-muted);}
+  .progress-seg.done{background:var(--ink);}
+
+  .wizard-card{background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:24px;}
+  .step-tag{font-size:11px; font-weight:700; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;}
+  .step-title{font-size:19px; margin-bottom:6px;}
+  .step-desc{font-size:13px; color:var(--ink-soft); margin-bottom:20px;}
+
+  .step-panel{display:none;}
+  .step-panel.active{display:block;}
+
+  .review-list{display:flex; flex-direction:column; gap:8px;}
+  .review-item{display:flex; align-items:center; gap:12px; border:0.5px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--bg);}
+  .review-item .dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+  .review-item .title{flex:1; font-weight:600; font-size:13.5px;}
+  .review-item .meta{font-size:11.5px; color:var(--ink-faint);}
+
+  .empty-state{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    padding:36px 20px; border:1px dashed var(--border); border-radius:12px; text-align:center;
+  }
+  .empty-state .icon{width:40px; height:40px; border-radius:50%; background:var(--surface-muted); display:flex; align-items:center; justify-content:center; font-size:18px;}
+  .empty-state .msg{font-weight:600; font-size:13.5px;}
+  .empty-state .sub{font-size:12px; color:var(--ink-faint); max-width:280px;}
+
+  .plan-input{
+    width:100%; border:0.5px solid var(--border); background:var(--bg); border-radius:10px;
+    padding:12px 14px; font-size:13.5px; font-family:'Manrope',sans-serif; color:var(--ink); margin-bottom:10px;
+  }
+  .plan-list{display:flex; flex-direction:column; gap:8px; margin-top:14px;}
+  .plan-item{display:flex; align-items:center; gap:10px; font-size:13px; padding:10px 12px; border:0.5px solid var(--border); border-radius:9px; background:var(--bg);}
+  .plan-item .check{width:16px; height:16px; border-radius:5px; border:1.5px solid var(--border); flex-shrink:0;}
+
+  .wizard-nav{display:flex; align-items:center; justify-content:space-between; margin-top:26px;}
+  .btn{border:0.5px solid var(--border); background:var(--surface); border-radius:8px; padding:9px 15px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px; font-family:'Manrope',sans-serif;}
+  .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .btn:disabled{opacity:0.35; cursor:default;}
+  .step-count{font-size:12px; color:var(--ink-faint); font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><div class="brand-name">Foco</div><div class="brand-tag">capture, organize, revise</div></div>
+    </div>
+    <button class="new-task">Nova tarefa <span class="kbd">Alt+N</span></button>
+    <nav>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item"><span class="nav-dot"></span> Início</div>
+      <div class="nav-item"><span class="nav-dot"></span> Hoje</div>
+      <div class="nav-item"><span class="nav-dot"></span> Próximos dias</div>
+      <div class="nav-item"><span class="nav-dot"></span> Tarefas</div>
+      <div class="nav-item"><span class="nav-dot"></span> Grupos</div>
+      <div class="nav-item active"><span class="nav-dot"></span> Revisão semanal</div>
+      <div class="nav-label">Sistema</div>
+      <div class="nav-item"><span class="nav-dot"></span> Configurações</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">WB</div>
+      <div><div class="foot-name">William Berbet</div><div class="foot-mail">developwill1@gmail.com</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div><h1>Revisão semanal</h1><p>Feche a semana e planeje a próxima.</p></div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <div class="grid-4">
+      <div class="metric"><div class="metric-label">Concluídas</div><div class="metric-value good">5</div></div>
+      <div class="metric"><div class="metric-label">Criadas</div><div class="metric-value">7</div></div>
+      <div class="metric"><div class="metric-label">Esperando</div><div class="metric-value warn">2</div></div>
+      <div class="metric"><div class="metric-label">No prazo</div><div class="metric-value good">71%</div></div>
+    </div>
+
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+    </div>
+
+    <div class="wizard-card">
+
+      <div class="step-panel active" data-step="1">
+        <div class="step-tag">Passo 1 de 4</div>
+        <h2 class="step-title">Semana passada</h2>
+        <p class="step-desc">Revise o que você concluiu e reconheça o progresso.</p>
+        <div class="review-list">
+          <div class="review-item"><span class="dot" style="background:var(--green);"></span><span class="title">Revisar proposta do cliente</span><span class="meta">Trabalho · 11 ago.</span></div>
+          <div class="review-item"><span class="dot" style="background:var(--green);"></span><span class="title">Planejar metas da semana</span><span class="meta">Pessoal · 11 ago.</span></div>
+          <div class="review-item"><span class="dot" style="background:var(--green);"></span><span class="title">Responder e-mails pendentes</span><span class="meta">Trabalho · 11 ago.</span></div>
+        </div>
+      </div>
+
+      <div class="step-panel" data-step="2">
+        <div class="step-tag">Passo 2 de 4</div>
+        <h2 class="step-title">Criadas na semana</h2>
+        <p class="step-desc">Tudo que entrou no seu radar nos últimos 7 dias.</p>
+        <div class="review-list">
+          <div class="review-item"><span class="dot" style="background:var(--ink-faint);"></span><span class="title">Criar carrossel IP Videira</span><span class="meta">via Telegram</span></div>
+          <div class="review-item"><span class="dot" style="background:var(--ink-faint);"></span><span class="title">Pagar boleto da internet</span><span class="meta">via Telegram</span></div>
+          <div class="review-item"><span class="dot" style="background:var(--ink-faint);"></span><span class="title">Reunião de alinhamento com time</span><span class="meta">app</span></div>
+        </div>
+      </div>
+
+      <div class="step-panel" data-step="3">
+        <div class="step-tag">Passo 3 de 4</div>
+        <h2 class="step-title">Ficaram esperando</h2>
+        <p class="step-desc">Tarefas que passaram do prazo. Decida: reagendar, ou deixar pra trás.</p>
+        <div class="review-list">
+          <div class="review-item"><span class="dot" style="background:var(--red);"></span><span class="title">Pagar boleto da internet</span><span class="meta">venceu 10 ago.</span></div>
+        </div>
+      </div>
+
+      <div class="step-panel" data-step="4">
+        <div class="step-tag">Passo 4 de 4</div>
+        <h2 class="step-title">Planejar próxima semana</h2>
+        <p class="step-desc">Adicione o que já sabe que vai precisar fazer.</p>
+        <input class="plan-input" placeholder="Adicionar tarefa pra semana que vem...">
+        <div class="plan-list">
+          <div class="plan-item"><span class="check"></span> Preparar apresentação trimestral</div>
+          <div class="plan-item"><span class="check"></span> Agendar consulta médica</div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn" id="btnPrev" disabled>← Anterior</button>
+        <span class="step-count" id="stepCount">1 / 4</span>
+        <button class="btn primary" id="btnNext">Próximo →</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script>
+  const total = 4;
+  let current = 1;
+  const panels = document.querySelectorAll('.step-panel');
+  const segs = document.querySelectorAll('.progress-seg');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const stepCount = document.getElementById('stepCount');
+
+  function render(){
+    panels.forEach(p => p.classList.toggle('active', Number(p.dataset.step) === current));
+    segs.forEach((s,i) => s.classList.toggle('done', i < current));
+    stepCount.textContent = current + ' / ' + total;
+    btnPrev.disabled = current === 1;
+    btnNext.textContent = current === total ? 'Concluir revisão ✓' : 'Próximo →';
+  }
+  btnPrev.addEventListener('click', () => { if(current>1){ current--; render(); } });
+  btnNext.addEventListener('click', () => { if(current<total){ current++; render(); } else { alert('Revisão concluída! (exemplo)'); } });
+
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  });
+</script>
+</body>
+</html>

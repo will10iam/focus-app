@@ -1,0 +1,25 @@
+{
+  "name": "foco-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/generate-sw.js",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-sw.js",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "firebase": "12.17.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
+    "postcss": "8.5.26",
+    "dotenv": "16.4.7"
+  }
+}

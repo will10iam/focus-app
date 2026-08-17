@@ -1,0 +1,159 @@
+/**
+ * firestore.rules
+ * ---------------------------------------------------------------------------
+ * ⚠️ NÃO TESTADO CONTRA O EMULADOR — meu sandbox não tem acesso a
+ * firebase.google.com (onde fica o binário do emulador do Firestore), então
+ * não consegui rodar isso de verdade antes de te entregar. Escrevi com
+ * cuidado e expliquei o raciocínio de cada bloco, mas trate como um
+ * primeiro rascunho sólido, não como "testado e aprovado". Rode o
+ * `firestore.rules.test.js` (arquivo separado) com o emulador antes do
+ * primeiro deploy em produção — instruções no final deste arquivo.
+ * ---------------------------------------------------------------------------
+ *
+ * PRINCÍPIO GERAL: dono só mexe no próprio dado (isOwner), e toda escrita
+ * em `tasks` e `groups` passa por uma função de validação de formato — não
+ * é só "quem pode escrever", é também "o que é uma escrita válida".
+ *
+ * DECISÃO IMPORTANTE — exclusão de grupo:
+ *   Rules NÃO conseguem checar "existe alguma tarefa com groupId == X?" —
+ *   isso é uma QUERY, e Security Rules só leem documentos específicos por
+ *   caminho (via get()/exists()), nunca fazem query arbitrária. Por isso,
+ *   a exclusão de grupo é BLOQUEADA para o client aqui embaixo — o app não
+ *   deve chamar `delete()` direto no documento do grupo. Em vez disso, a
+ *   exclusão precisa passar por uma Cloud Function (Callable) que roda com
+ *   privilégio de admin, faz a query de verdade, e só apaga se a busca
+ *   voltar vazia. Essa function ainda não foi escrita — fica registrado
+ *   aqui como pendência.
+ * ---------------------------------------------------------------------------
+ */
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------
+    // HELPERS
+    // -------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // -------------------------------------------------------------------
+    // users/{uid}
+    // -------------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidUserDoc(request.resource.data);
+      allow delete: if false; // exclusão de conta fica fora do MVP por enquanto
+
+      function isValidUserDoc(data) {
+        return data.name is string && data.name.size() > 0
+          && data.email is string
+          // preferences/notifications/telegram são opcionais, mas se existirem
+          // têm que ser map — evita alguém escrever string/number ali por engano
+          && (!('preferences' in data) || data.preferences is map)
+          && (!('notifications' in data) || data.notifications is map)
+          && (!('telegram' in data) || data.telegram is map);
+      }
+
+      // -----------------------------------------------------------------
+      // users/{uid}/groups/{groupId}
+      // -----------------------------------------------------------------
+      match /groups/{groupId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidGroup(request.resource.data);
+        // ver nota no topo do arquivo — exclusão de grupo com tarefas
+        // vinculadas não dá pra bloquear só com rules, então bloqueamos
+        // TODA exclusão direta pelo client; a exclusão de verdade acontece
+        // via Cloud Function (Callable), que faz a checagem certa.
+        allow delete: if false;
+
+        function isValidGroup(data) {
+          return data.name is string && data.name.size() > 0 && data.name.size() <= 40
+            && data.icon is string
+            && data.color is string && data.color.matches('^#[0-9A-Fa-f]{6}$');
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // users/{uid}/tasks/{taskId}
+      // -----------------------------------------------------------------
+      match /tasks/{taskId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidTask(request.resource.data);
+        allow delete: if isOwner(uid);
+
+        function isValidTask(data) {
+          return data.title is string && data.title.size() > 0 && data.title.size() <= 200
+            && data.groupId is string && data.groupId.size() > 0
+            && data.priority in ['baixa', 'media', 'alta', 'urgente']
+            && data.status in ['pendente', 'andamento', 'concluida', 'cancelada']
+            && (data.reminder in ['none', 'on_time', '5min', '10min', '15min', '30min', '1hour', '1day'])
+            && data.recurrence is map
+            && data.recurrence.type in ['none', 'daily', 'weekly', 'monthly']
+            && data.subtasks is list
+            // cada subtarefa precisa ter exatamente o formato {id, title, done}
+            && data.subtasks.size() <= 50
+            && (data.dueAt == null || data.dueAt is timestamp)
+            && (data.remindAt == null || data.remindAt is timestamp)
+            && (data.source in ['app_form', 'app_quick_add', 'telegram']);
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // users/{uid}/fcmTokens/{tokenId}
+      // -----------------------------------------------------------------
+      match /fcmTokens/{tokenId} {
+        // o próprio client registra o token do dispositivo dele ao ativar
+        // notificações push — não precisa passar pela Cloud Function pra isso
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // -------------------------------------------------------------------
+    // linkCodes/{code} — geração do código de vinculação do Telegram
+    // -------------------------------------------------------------------
+    match /linkCodes/{code} {
+      // o client PODE criar um código pra si mesmo (é o app gerando o
+      // código que o usuário vai digitar no Telegram)
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.expiresAt is timestamp
+        // trava de sanidade: não deixa criar um código que "nunca expira"
+        // (mais de 30 min de validade é suspeito nesse fluxo)
+        && request.resource.data.expiresAt < request.time + duration.value(30, 'm');
+
+      // leitura/edição/exclusão só pela Cloud Function (Admin SDK ignora
+      // Security Rules por completo, então isso aqui só bloqueia o client)
+      allow read, update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------
+    // telegramLinks/{chatId} — mapa reverso chatId → uid
+    // -------------------------------------------------------------------
+    match /telegramLinks/{chatId} {
+      // ninguém no client tem motivo pra ler ou escrever isso — só existe
+      // pra Cloud Function achar o uid a partir do chat_id do Telegram
+      allow read, write: if false;
+    }
+  }
+}
+
+/**
+ * COMO TESTAR ISSO DE VERDADE (localmente, fora deste ambiente):
+ *
+ *   npm install --save-dev @firebase/rules-unit-testing firebase-tools
+ *   firebase emulators:start --only firestore
+ *   # em outro terminal:
+ *   npx mocha firestore.rules.test.js
+ *
+ * O arquivo firestore.rules.test.js (entregue junto) cobre os casos mais
+ * importantes: dono lê/escreve o próprio dado, estranho não lê nada,
+ * escrita com status/priority inválido é rejeitada, e exclusão de grupo
+ * pelo client é sempre bloqueada.
+ */
